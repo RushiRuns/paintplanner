@@ -48,6 +48,7 @@ public class MyJobDetailsFragment extends BaseFragment<FragmentMyJobDetailsBindi
                 displayStatus = "Pending";
             }
             binding.tvDetailStatus.setText(displayStatus);
+            updateStatusBadge(displayStatus);
 
             binding.tvDetailWorkType.setText(args.getString("workType", "Inspection"));
             binding.tvDetailAddress.setText(args.getString("address", "Address detail"));
@@ -358,6 +359,15 @@ public class MyJobDetailsFragment extends BaseFragment<FragmentMyJobDetailsBindi
         binding.tvDetailAddress.setText(data.address);
         binding.tvDetailDatetime.setText(data.date);
         
+        if (data.status != null) {
+            String displayStatus = data.status;
+            if ("Accepted".equalsIgnoreCase(data.status) || "Inspected".equalsIgnoreCase(data.status) || "Inspection Completed".equalsIgnoreCase(data.status)) {
+                displayStatus = "Pending";
+            }
+            binding.tvDetailStatus.setText(displayStatus);
+            updateStatusBadge(displayStatus);
+        }
+        
         // Ensure service display is updated from server data
         String serviceStr = data.services != null ? data.services : "";
         if (!serviceStr.isEmpty()) {
@@ -475,6 +485,7 @@ public class MyJobDetailsFragment extends BaseFragment<FragmentMyJobDetailsBindi
                     if (isAdded() && binding != null && response.isSuccessful()) {
                         ToastUtils.show(getContext(), "Job marked as " + status);
                         binding.tvDetailStatus.setText(status);
+                        updateStatusBadge(status);
                         
                         if ("Ongoing".equalsIgnoreCase(status)) {
                             binding.btnStartWork.setVisibility(View.GONE);
@@ -682,5 +693,22 @@ public class MyJobDetailsFragment extends BaseFragment<FragmentMyJobDetailsBindi
                 }
             }
         }).start();
+    }
+
+    private void updateStatusBadge(String status) {
+        if (getContext() == null) return;
+        int badgeColor = android.graphics.Color.parseColor("#15A6DF"); // Default brand blue
+        if (status != null) {
+            String s = status.toLowerCase().trim();
+            if (s.equals("completed") || s.equals("complete") || s.equals("finished") || s.equals("done") || s.equals("success") || s.equals("closed") || s.equals("job done")) {
+                badgeColor = android.graphics.Color.parseColor("#10B981"); // Green
+            } else if (s.equals("ongoing") || s.equals("in progress") || s.equals("working")) {
+                badgeColor = android.graphics.Color.parseColor("#F59E0B"); // Orange
+            } else if (s.equals("cancelled") || s.equals("rejected")) {
+                badgeColor = android.graphics.Color.parseColor("#EF4444"); // Red
+            }
+        }
+        binding.tvDetailStatus.setTextColor(badgeColor);
+        binding.tvDetailStatus.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
     }
 }

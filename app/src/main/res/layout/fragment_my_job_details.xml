@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/learn_bg_start">
+    android:background="#F8FAFC">
 
     <!-- Modern Top Bar -->
     <RelativeLayout
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:paddingHorizontal="20dp"
-        android:background="@color/white"
+        android:background="#F8FAFC"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -47,13 +47,13 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Customer Header Card (Black Theme) -->
+            <!-- Customer Header Card (Solid Brand Blue Theme) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="#0F172A"
+                app:cardBackgroundColor="@color/primary"
                 app:cardCornerRadius="24dp"
-                app:cardElevation="4dp"
+                app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -62,67 +62,97 @@
                     android:orientation="vertical"
                     android:padding="24dp">
 
-                    <TextView
-                        android:id="@+id/tv_detail_customer_name"
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Sahil"
-                        android:textColor="@color/white"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                        android:layout_height="wrap_content">
 
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tv_detail_customer_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_toStartOf="@id/tv_detail_status"
+                            android:layout_marginEnd="12dp"
+                            android:text="Prakash Waghmode"
+                            android:textColor="@color/white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
 
+                        <!-- Status badge (dynamically styled in Java, default white bg) -->
                         <TextView
                             android:id="@+id/tv_detail_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
                             android:background="@drawable/bg_status_badge"
-                            android:backgroundTint="#2196F3"
+                            android:backgroundTint="@color/white"
                             android:paddingHorizontal="16dp"
                             android:paddingVertical="6dp"
                             android:text="Pending"
-                            android:textColor="@color/white"
+                            android:textColor="@color/primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
+                    </RelativeLayout>
 
+                    <!-- Row with work type badge and scheduled time -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Blue outline pill badge on white background -->
                         <TextView
                             android:id="@+id/tv_detail_work_type"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_status_badge"
-                            android:backgroundTint="#334155"
-                            android:paddingHorizontal="16dp"
+                            android:background="@drawable/bg_badge_outline_blue"
+                            android:paddingHorizontal="14dp"
                             android:paddingVertical="6dp"
-                            android:text="1 BHK Inspection"
-                            android:textColor="#CBD5E1"
+                            android:text="2 BHK Inspection"
+                            android:textColor="@color/primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
+                        <!-- Vertical divider line -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="|"
+                            android:textColor="#93C5FD"
+                            android:textSize="16sp"
+                            android:layout_marginHorizontal="10dp" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/white" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_header_datetime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="05/07/2026 11:00 AM"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <!-- Preserved ID view (hidden as it was in original code) -->
                         <TextView
                             android:id="@+id/tv_detail_id"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_status_badge"
-                            android:backgroundTint="#1E293B"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="6dp"
-                            android:text="#ENQ-000"
-                            android:textColor="#94A3B8"
-                            android:textSize="12sp"
-                            android:textStyle="bold"
                             android:visibility="gone" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Work Details Card -->
+            <!-- Work Checklist Section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -138,26 +168,51 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="#E2E8F0">
 
+                <!-- Checklist layout redesigned with circular icon and end chevron -->
                 <LinearLayout
                     android:id="@+id/layout_work_checklist"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        app:cardBackgroundColor="@color/primary"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_home"
+                            app:tint="@color/white" />
+                    </com.google.android.material.card.MaterialCardView>
 
                     <TextView
                         android:id="@+id/tv_detail_service"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Painting Services: Exterior Painting\n\nHome Decoration: Wallpaper"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:text="Home Renovation"
                         android:textColor="@color/text_main"
                         android:textSize="15sp"
-                        android:lineSpacingExtra="4dp"/>
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#64748B" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -192,14 +247,14 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- Details Card (Modern White) -->
+            <!-- Details Card (Modern White Outline Card) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="#E2E8F0">
 
@@ -215,9 +270,15 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/primary" />
                         <TextView
-                            android:layout_width="110dp"
+                            android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="Scheduled For"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
@@ -231,7 +292,7 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
 
                     <!-- Address Row -->
                     <LinearLayout
@@ -239,9 +300,15 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_location"
+                            app:tint="@color/primary" />
                         <TextView
-                            android:layout_width="110dp"
+                            android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="Address"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
@@ -270,41 +337,59 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" android:visibility="gone" />
-
-                    <!-- Customer No Row -->
+                    <!-- Customer No Row (Preserving ID and visibility) -->
                     <LinearLayout
+                        android:id="@+id/layout_phone_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
+                        android:orientation="vertical"
                         android:visibility="gone">
-                        <TextView
-                            android:layout_width="110dp"
-                            android:layout_height="wrap_content"
-                            android:text="Customer No"
-                            android:textColor="@color/text_muted"
-                            android:textSize="13sp" />
-                        <TextView
-                            android:id="@+id/tv_detail_phone"
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="8888888888"
-                            android:textColor="@color/text_main"
-                            android:textStyle="bold"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_phone"
+                                app:tint="@color/primary" />
+                            <TextView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Customer No"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp" />
+                            <TextView
+                                android:id="@+id/tv_detail_phone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="8888888888"
+                                android:textColor="@color/text_main"
+                                android:textStyle="bold"
+                                android:textSize="14sp" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
 
                     <!-- Interested In Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_tools"
+                            app:tint="@color/primary" />
                         <TextView
-                            android:layout_width="110dp"
+                            android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="Interested In"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
@@ -318,16 +403,23 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
 
                     <!-- Rooms Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="@color/primary" />
                         <TextView
-                            android:layout_width="110dp"
+                            android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="Rooms Covered"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
@@ -341,16 +433,23 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
 
                     <!-- Area Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_ruler"
+                            app:tint="@color/primary" />
                         <TextView
-                            android:layout_width="110dp"
+                            android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="Work Area"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
@@ -364,23 +463,28 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
-                    <View android:id="@+id/divider_lat_lng" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="16dp" android:background="#F1F5F9" android:visibility="gone" />
-
-                    <!-- Coordinates Row -->
+                    <!-- Coordinates Section (Hidden by default, showing only when coordinate exists) -->
                     <LinearLayout
                         android:id="@+id/layout_coordinates"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:visibility="gone">
-
+                        <View android:id="@+id/divider_lat_lng" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_location"
+                                app:tint="@color/primary" />
                             <TextView
-                                android:layout_width="110dp"
+                                android:layout_width="120dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
                                 android:text="Latitude"
                                 android:textColor="@color/text_muted"
                                 android:textSize="13sp" />
@@ -393,15 +497,21 @@
                                 android:textStyle="bold"
                                 android:textSize="14sp" />
                         </LinearLayout>
-
+                        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9" />
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="16dp"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_location"
+                                app:tint="@color/primary" />
                             <TextView
-                                android:layout_width="110dp"
+                                android:layout_width="120dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
                                 android:text="Longitude"
                                 android:textColor="@color/text_muted"
                                 android:textSize="13sp" />
@@ -415,11 +525,10 @@
                                 android:textSize="14sp" />
                         </LinearLayout>
                     </LinearLayout>
-
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Redesigned Action Buttons -->
+            <!-- Action Buttons Section -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -433,101 +542,119 @@
                     android:orientation="horizontal"
                     android:paddingBottom="4dp">
 
+                    <!-- Outlined style brand blue action buttons -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_show_full_work"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:minWidth="120dp"
+                        android:layout_height="48dp"
+                        android:minWidth="130dp"
                         android:text="Full Work"
                         android:textAllCaps="false"
-                        android:textColor="#2563EB"
+                        android:textColor="@color/primary"
                         android:textStyle="bold"
-                        app:backgroundTint="#EFF6FF"
-                        app:strokeColor="#2563EB"
-                        app:strokeWidth="1dp"
-                        app:cornerRadius="16dp"
+                        app:strokeColor="@color/primary"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_document"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/primary"
                         app:iconGravity="textStart"
-                        app:iconPadding="8dp"
-                        app:iconSize="20dp"
+                        app:iconPadding="6dp"
                         app:elevation="0dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_update_quotation"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:layout_marginStart="8dp"
-                        android:minWidth="160dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="10dp"
+                        android:minWidth="170dp"
                         android:text="Update Quotation"
                         android:textAllCaps="false"
-                        android:textColor="#059669"
+                        android:textColor="@color/primary"
                         android:textStyle="bold"
-                        app:backgroundTint="#ECFDF5"
-                        app:strokeColor="#10B981"
-                        app:strokeWidth="1dp"
-                        app:cornerRadius="16dp"
+                        app:strokeColor="@color/primary"
+                        app:strokeWidth="1.2dp"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_edit"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/primary"
+                        app:iconGravity="textStart"
+                        app:iconPadding="6dp"
                         app:elevation="0dp"
                         android:visibility="gone" />
                 </LinearLayout>
             </HorizontalScrollView>
 
+            <!-- Cancel Job Button (Red Outline Style) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_cancel_job"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="12dp"
                 android:text="Cancel Job"
                 android:textAllCaps="false"
                 android:textColor="#EF4444"
                 android:textStyle="bold"
-                style="@style/Widget.Material3.Button.TonalButton"
-                app:backgroundTint="#FEE2E2"
-                app:cornerRadius="16dp"
+                app:strokeColor="#EF4444"
+                app:strokeWidth="1dp"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_delete"
+                app:iconSize="18dp"
+                app:iconTint="#EF4444"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
                 app:elevation="0dp"
                 android:visibility="gone" />
 
+            <!-- Start Work Button (Solid Brand Blue) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_start_work"
                 android:layout_width="match_parent"
-                android:layout_height="64dp"
+                android:layout_height="50dp"
                 android:layout_marginTop="12dp"
                 android:text="Start Work Now"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                app:backgroundTint="#F59E0B"
-                app:cornerRadius="16dp"
-                app:elevation="4dp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"
                 android:visibility="gone" />
 
+            <!-- Continue Inspection Button (Solid Brand Blue - styled to match design system) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_continue_inspection"
                 android:layout_width="match_parent"
-                android:layout_height="64dp"
+                android:layout_height="50dp"
                 android:layout_marginTop="12dp"
                 android:text="Continue Inspection"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                app:backgroundTint="#8B5CF6"
-                app:cornerRadius="16dp"
-                app:elevation="4dp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"
                 android:visibility="gone" />
 
+            <!-- Mark Complete Button (Solid Success Green) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_complete_job"
                 android:layout_width="match_parent"
-                android:layout_height="64dp"
+                android:layout_height="50dp"
                 android:layout_marginTop="12dp"
                 android:text="Mark as Completed"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 app:backgroundTint="#10B981"
-                app:cornerRadius="16dp"
-                app:elevation="4dp"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"
                 android:visibility="gone" />
 
             <View
