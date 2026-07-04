@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "458616044936",
+    "project_id": "paintplanning",
+    "storage_bucket": "paintplanning.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458616044936:android:ecf46d247771077b5b4e3d",
+        "android_client_info": {
+          "package_name": "com.paintplanner.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJvStdtochGIx3HQryX1Sc73-KHow4K7A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

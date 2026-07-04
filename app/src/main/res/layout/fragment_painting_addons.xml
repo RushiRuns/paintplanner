@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/learn_bg_start">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/black"
+            android:contentDescription="Back" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_toEndOf="@id/btn_back"
+            android:layout_centerVertical="true"
+            android:text="Painting Addons"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/btn_save"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <LinearLayout
+                android:id="@+id/layout_standard_addons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <!-- 2.1 Exterior Paint -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_exterior_paint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Exterior Paint"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_exterior_paint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <ProgressBar
+                        android:id="@+id/progress_bar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layout_exterior_paints_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_add_exterior"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Add"
+                        android:textAllCaps="false"
+                        android:visibility="visible"
+                        android:textColor="@color/primary"
+                        app:strokeColor="@color/primary"
+                        app:icon="@drawable/ic_add_circle"
+                        app:iconTint="@color/primary" />
+                </LinearLayout>
+
+                <!-- 2.2 Grill Painting -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_grill_painting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Grill Painting"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_grill_painting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_grill_paint_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Select Grill Color/Type"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+                        <AutoCompleteTextView
+                            android:id="@+id/et_grill_paint_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:baselineAligned="false">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Area (sqft)"
+                            android:textColorHint="@color/black"
+                            app:hintTextColor="@color/black"
+                            app:boxBackgroundColor="@color/white"
+                            app:boxStrokeColor="@color/brand_dark"
+                            app:boxStrokeWidth="1dp"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/et_grill_area"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:padding="16dp"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Rate (₹/sqft)"
+                            android:textColorHint="@color/black"
+                            android:visibility="gone"
+                            app:hintTextColor="@color/black"
+                            app:boxBackgroundColor="@color/white"
+                            app:boxStrokeColor="@color/brand_dark"
+                            app:boxStrokeWidth="1dp"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/et_grill_rate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:padding="16dp"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Total Price (₹)"
+                        android:textColorHint="@color/black"
+                        android:visibility="gone"
+                        app:hintTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_grill_total_price"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:inputType="numberDecimal" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- 2.3 Door Painting -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_door_painting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Door Painting"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_door_painting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_door_units"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter NO of Doors"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:helperText="Rate: ₹888 / unit"
+                        app:helperTextTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_door_units"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- 2.4 Waterproofing -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_waterproofing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Waterproofing"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_waterproofing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_waterproofing_area"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter Sq. Ft. Area"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_waterproofing_area"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="numberDecimal" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- 2.5 Grouting -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_grouting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Grouting"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_grouting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_grouting_units"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter No of Unit"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:helperText="Rate: ₹516 / unit"
+                        app:helperTextTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_grouting_units"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- 2.6 Wallpaper Installation -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_wallpaper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Wallpaper Installation"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_wallpaper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/til_wallpaper_area"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter Sq. Ft. Area"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:helperText="Note: Wallpaper not included"
+                        app:helperTextTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_wallpaper_area"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="numberDecimal" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- 2.7 Texture -->
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_texture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Texture"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/primary" />
+
+                <LinearLayout
+                    android:id="@+id/details_texture"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:paddingStart="32dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:baselineAligned="false">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:hint="Sq. Ft. Area"
+                            android:textColorHint="@color/black"
+                            app:hintTextColor="@color/black"
+                            app:boxBackgroundColor="@color/white"
+                            app:boxStrokeColor="@color/brand_dark"
+                            app:boxStrokeWidth="1dp"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/et_texture_area"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:padding="16dp"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Rate (₹/sqft)"
+                            android:textColorHint="@color/black"
+                            app:hintTextColor="@color/black"
+                            app:boxBackgroundColor="@color/white"
+                            app:boxStrokeColor="@color/brand_dark"
+                            app:boxStrokeWidth="1dp"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/et_texture_rate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black"
+                                android:padding="16dp"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Total Price (₹)"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_texture_price"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:inputType="numberDecimal" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Texture Type"
+                        android:textColorHint="@color/black"
+                        app:hintTextColor="@color/black"
+                        app:boxBackgroundColor="@color/white"
+                        app:boxStrokeColor="@color/brand_dark"
+                        app:boxStrokeWidth="1dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/et_texture_type"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:padding="16dp"
+                            android:inputType="text" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2.8 Extra Services -->
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/cb_extra_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Extra Services"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                app:buttonTint="@color/primary" />
+
+            <LinearLayout
+                android:id="@+id/details_extra_service"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:paddingStart="32dp">
+
+                <LinearLayout
+                    android:id="@+id/layout_extra_services_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_extra_service"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Service"
+                android:textAllCaps="false"
+                android:textColor="@color/primary"
+                app:strokeColor="@color/primary"
+                app:icon="@drawable/ic_add_circle"
+                app:iconTint="@color/primary" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_save"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_margin="24dp"
+        android:text="Save Details"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        app:backgroundTint="@color/black"
+        app:cornerRadius="8dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimension overrides for tablets (sw >= 600dp) -->
+<resources>
+    <!-- Generous margins for tablet screens -->
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="screen_padding_large">48dp</dimen>
+    <dimen name="content_spacing">24dp</dimen>
+    <dimen name="content_spacing_large">32dp</dimen>
+    <dimen name="content_spacing_xl">48dp</dimen>
+
+    <!-- Card -->
+    <dimen name="card_corner_radius">24dp</dimen>
+    <dimen name="card_corner_radius_large">32dp</dimen>
+    <dimen name="item_card_margin_h">24dp</dimen>
+    <dimen name="item_card_margin_v">10dp</dimen>
+    <dimen name="auth_card_margin">48dp</dimen>
+
+    <!-- Search -->
+    <dimen name="search_bar_height">52dp</dimen>
+    <dimen name="search_bar_corner_radius">26dp</dimen>
+    <dimen name="search_bar_padding_h">24dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">64dp</dimen>
+    <dimen name="button_text_size">18sp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_h1">36sp</dimen>
+    <dimen name="text_size_h2">28sp</dimen>
+    <dimen name="text_size_h3">22sp</dimen>
+    <dimen name="text_size_body">17sp</dimen>
+    <dimen name="text_size_body_small">15sp</dimen>
+    <dimen name="text_size_caption">13sp</dimen>
+    <dimen name="text_size_label">11sp</dimen>
+
+    <!-- Header -->
+    <dimen name="header_height">72dp</dimen>
+    <dimen name="header_padding_h">32dp</dimen>
+    <dimen name="header_text_size">22sp</dimen>
+    <dimen name="header_icon_size">44dp</dimen>
+
+    <!-- Bottom Navigation -->
+    <dimen name="bottom_nav_height">80dp</dimen>
+    <dimen name="bottom_nav_inner_height">60dp</dimen>
+    <dimen name="bottom_nav_padding_h">24dp</dimen>
+    <dimen name="bottom_nav_text_size">14sp</dimen>
+
+    <!-- Filter Chips -->
+    <dimen name="filter_chip_height">44dp</dimen>
+    <dimen name="filter_chip_min_width">96dp</dimen>
+    <dimen name="filter_chip_text_size">12sp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_size_large">140dp</dimen>
+    <dimen name="avatar_size_normal">48dp</dimen>
+    <dimen name="avatar_size_small">40dp</dimen>
+
+    <!-- Logo -->
+    <dimen name="logo_width">336dp</dimen>
+    <dimen name="logo_height">210dp</dimen>
+
+    <!-- Dashboard card -->
+    <dimen name="dashboard_category_card_height">140dp</dimen>
+    <dimen name="card_inner_padding">24dp</dimen>
+    <dimen name="card_inner_padding_large">32dp</dimen>
+
+    <!-- Status badge -->
+    <dimen name="status_badge_text_size">12sp</dimen>
+    <dimen name="status_badge_padding_h">14dp</dimen>
+
+    <!-- Icon sizes -->
+    <dimen name="icon_size_standard">28dp</dimen>
+    <dimen name="icon_size_large">40dp</dimen>
+    <dimen name="icon_size_nav">24dp</dimen>
+</resources>

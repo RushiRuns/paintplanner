@@ -1,0 +1,10 @@
+<resources>
+    <!-- Material 3 Rounded Button Style -->
+    <style name="Widget.Paintplanner.Button.Rounded" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.Paintplanner.MediumComponent</item>
+    </style>
+
+    <style name="ShapeAppearance.Paintplanner.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

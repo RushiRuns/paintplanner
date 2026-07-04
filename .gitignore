@@ -1,0 +1,32 @@
+# Gradle files
+.gradle/
+build/
+/build/
+/*/build/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# VS Code files
+.vscode/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log files
+*.log
+
+# Memory dumps
+*.hprof
+java_pid*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Scratch files
+scratch/

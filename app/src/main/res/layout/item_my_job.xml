@@ -1,0 +1,259 @@
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/item_card_margin_h"
+    android:layout_marginVertical="@dimen/item_card_margin_v"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/card_corner_radius"
+    app:cardElevation="@dimen/card_elevation"
+    app:strokeWidth="1dp"
+    app:strokeColor="#E2E8F0"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header with Black/Dark Blue Background -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0F172A"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:id="@+id/tv_customer_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@id/tv_job_status"
+                android:text="Sahil"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_h3"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tv_job_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_status_badge"
+                android:backgroundTint="#2196F3"
+                android:paddingHorizontal="@dimen/status_badge_padding_h"
+                android:paddingVertical="@dimen/status_badge_padding_v"
+                android:text="Pending"
+                android:textColor="@color/white"
+                android:textSize="@dimen/status_badge_text_size"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/card_inner_padding_large">
+
+            <!-- Work Type Badge -->
+            <TextView
+                android:id="@+id/tv_job_work_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_badge"
+                android:backgroundTint="#E0F2FE"
+                android:paddingHorizontal="@dimen/status_badge_padding_h"
+                android:paddingVertical="@dimen/status_badge_padding_v"
+                android:text="1 BHK Inspection"
+                android:textColor="#0369A1"
+                android:textSize="@dimen/status_badge_text_size"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Info Grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Scheduled For"
+                        android:textColor="@color/text_muted"
+                        android:textSize="@dimen/text_size_caption" />
+                    <TextView
+                        android:id="@+id/tv_job_datetime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="08/06/2026 05:30 PM"
+                        android:textColor="@color/text_main"
+                        android:textSize="@dimen/text_size_body_small"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.2"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Service Type"
+                        android:textColor="@color/text_muted"
+                        android:textSize="@dimen/text_size_caption" />
+                    <TextView
+                        android:id="@+id/tv_job_service"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Exterior Painting"
+                        android:textColor="@color/text_main"
+                        android:textSize="@dimen/text_size_body_small"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#F1F5F9"
+                android:layout_marginVertical="12dp"/>
+
+            <!-- Address Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_location"
+                    app:tint="#2196F3"
+                    android:layout_marginTop="2dp"/>
+                <TextView
+                    android:id="@+id/tv_job_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="33 near shaniwar wada, 204, Kasba Peth, Pune"
+                    android:textColor="@color/text_main"
+                    android:textSize="@dimen/text_size_body_small"
+                    android:maxLines="2"
+                    android:ellipsize="end"/>
+            </LinearLayout>
+
+            <!-- Buttons Section -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:scrollbars="none"
+                android:overScrollMode="never">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingBottom="4dp">
+
+                    <ImageView
+                        android:id="@+id/btn_favourite"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_heart"
+                        android:background="@drawable/bg_toggle_container"
+                        android:backgroundTint="#F8FAFC"
+                        android:layout_marginEnd="12dp"
+                        app:tint="@color/text_muted"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_location"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Location"
+                        android:textSize="13sp"
+                        android:textColor="#2196F3"
+                        app:icon="@drawable/ic_location"
+                        app:iconSize="16dp"
+                        app:iconTint="#2196F3"
+                        android:layout_marginEnd="10dp"
+                        app:cornerRadius="12dp"
+                        android:paddingHorizontal="16dp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_cancel_job"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Cancel Job"
+                        android:textSize="13sp"
+                        android:textColor="#EF4444"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        app:backgroundTint="#FEE2E2"
+                        app:cornerRadius="12dp"
+                        android:paddingHorizontal="16dp"
+                        android:layout_marginEnd="10dp"
+                        android:visibility="gone"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_start_work"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Start Work"
+                        android:textSize="13sp"
+                        android:textColor="@color/white"
+                        app:backgroundTint="#F59E0B"
+                        app:cornerRadius="12dp"
+                        android:paddingHorizontal="16dp"
+                        android:layout_marginEnd="10dp"
+                        android:visibility="gone"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_complete_job"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Mark Complete"
+                        android:textSize="13sp"
+                        android:textColor="@color/white"
+                        app:backgroundTint="#10B981"
+                        app:cornerRadius="12dp"
+                        android:paddingHorizontal="16dp"
+                        android:layout_marginEnd="10dp"
+                        android:visibility="gone"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Details"
+                        android:textSize="13sp"
+                        android:textColor="@color/white"
+                        app:backgroundTint="#2196F3"
+                        app:cornerRadius="12dp"
+                        android:paddingHorizontal="16dp"
+                        android:layout_marginEnd="16dp"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

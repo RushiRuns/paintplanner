@@ -1,0 +1,1338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.paintplanner.app.presentation.splash.SplashFragment"
+        android:label="SplashFragment"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splash_to_welcome"
+            app:destination="@id/welcomeFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="com.paintplanner.app.presentation.auth.WelcomeFragment"
+        android:label="WelcomeFragment"
+        tools:layout="@layout/fragment_welcome">
+        <action
+            android:id="@+id/action_welcome_to_register"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_welcome_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_forgotPassword"
+            app:destination="@id/forgotPasswordFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="com.paintplanner.app.presentation.auth.ForgotPasswordFragment"
+        android:label="ForgotPasswordFragment"
+        tools:layout="@layout/fragment_forgot_password" />
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.paintplanner.app.presentation.auth.RegisterFragment"
+        android:label="RegisterFragment"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_register_to_otpVerification"
+            app:destination="@id/otpVerificationFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_register_to_login"
+            app:destination="@id/welcomeFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right"
+            app:popEnterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/otpVerificationFragment"
+        android:name="com.paintplanner.app.presentation.auth.OtpVerificationFragment"
+        android:label="OtpVerificationFragment"
+        tools:layout="@layout/fragment_otp_verification">
+        <argument
+            android:name="phoneNumber"
+            app:argType="string" />
+        <argument
+            android:name="name"
+            app:argType="string" />
+        <argument
+            android:name="email"
+            app:argType="string" />
+        <argument
+            android:name="fullPhoneNumber"
+            app:argType="string" />
+        <argument
+            android:name="verificationId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_otp_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_otp_to_login"
+            app:destination="@id/welcomeFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right"
+            app:popEnterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.DashboardFragment"
+        android:label="DashboardFragment"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_locationPicker"
+            app:destination="@id/locationPickerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_dashboard_to_profile"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_dashboard_to_search"
+            app:destination="@id/searchFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_dashboard_to_notification"
+            app:destination="@id/notificationFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_dashboard_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.paintplanner.app.presentation.search.SearchFragment"
+        android:label="SearchFragment"
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_search_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_search_to_notification"
+            app:destination="@id/notificationFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_search_to_profile"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_search_to_bookingDetails"
+            app:destination="@id/bookingDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_search_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/enquiryHistoryFragment"
+        android:name="com.paintplanner.app.presentation.booking.EnquiryHistoryFragment"
+        android:label="EnquiryHistoryFragment"
+        tools:layout="@layout/fragment_enquiry_history">
+        <action
+            android:id="@+id/action_enquiryHistory_to_bookingDetails"
+            app:destination="@id/bookingDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_enquiryHistory_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_enquiryHistory_to_notification"
+            app:destination="@id/notificationFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_enquiryHistory_to_profile"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_enquiryHistory_to_locationPicker"
+            app:destination="@id/locationPickerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bookingDetailsFragment"
+        android:name="com.paintplanner.app.presentation.booking.BookingDetailsFragment"
+        android:label="BookingDetailsFragment"
+        tools:layout="@layout/fragment_booking_details">
+        <action
+            android:id="@+id/action_bookingDetails_to_fullQuotation"
+            app:destination="@id/fullQuotationFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_bookingDetails_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.paintplanner.app.presentation.notification.NotificationFragment"
+        android:label="NotificationFragment"
+        tools:layout="@layout/fragment_notification">
+        <action
+            android:id="@+id/action_notification_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_search"
+            app:destination="@id/searchFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_profile"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/locationPickerFragment"
+        android:name="com.paintplanner.app.presentation.location.LocationPickerFragment"
+        android:label="LocationPickerFragment"
+        tools:layout="@layout/fragment_location_picker">
+        <action
+            android:id="@+id/action_locationPicker_to_scheduleEnquiry"
+            app:destination="@id/scheduleEnquiryFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scheduleEnquiryFragment"
+        android:name="com.paintplanner.app.presentation.booking.ScheduleEnquiryFragment"
+        android:label="ScheduleEnquiryFragment"
+        tools:layout="@layout/fragment_schedule_enquiry">
+        <action
+            android:id="@+id/action_scheduleEnquiry_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom"
+            app:popUpTo="@id/dashboardFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.paintplanner.app.presentation.profile.ProfileFragment"
+        android:label="ProfileFragment"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profile_to_login"
+            app:destination="@id/welcomeFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right"
+            app:popEnterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_profile_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_profile_to_search"
+            app:destination="@id/searchFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_notification"
+            app:destination="@id/notificationFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myJobsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.MyJobsFragment"
+        android:label="MyJobsFragment"
+        tools:layout="@layout/fragment_my_jobs">
+        <action
+            android:id="@+id/action_myJobs_to_bankTransfer"
+            app:destination="@id/bankTransferFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_myJobs_to_myLeads"
+            app:destination="@id/myLeadsFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_myJobs_to_jobDetails"
+            app:destination="@id/myJobDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobs_to_inspectionOtp"
+            app:destination="@id/inspectionOtpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myJobDetailsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.MyJobDetailsFragment"
+        android:label="MyJobDetailsFragment"
+        tools:layout="@layout/fragment_my_job_details">
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionOtp"
+            app:destination="@id/inspectionOtpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionForm"
+            app:destination="@id/inspectionFormFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_uploadImages"
+            app:destination="@id/uploadImagesFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionBhk"
+            app:destination="@id/inspectionBhkFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_myJobDetails_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/partnerJobDetailsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.PartnerJobDetailsFragment"
+        android:label="PartnerJobDetailsFragment"
+        tools:layout="@layout/fragment_partner_job_details">
+        <action
+            android:id="@+id/action_jobDetails_to_inspectionOtp"
+            app:destination="@id/inspectionOtpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_jobDetails_to_inspectionForm"
+            app:destination="@id/inspectionFormFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_jobDetails_to_uploadImages"
+            app:destination="@id/uploadImagesFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_jobDetails_to_inspectionBhk"
+            app:destination="@id/inspectionBhkFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_jobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_jobDetails_to_fullQuotation"
+            app:destination="@id/fullQuotationFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_jobDetails_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionOtpFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.InspectionOtpFragment"
+        android:label="InspectionOtpFragment"
+        tools:layout="@layout/fragment_inspection_otp">
+        <argument
+            android:name="phoneNumber"
+            app:argType="string" />
+        <argument
+            android:name="isCompletion"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="isStartWork"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_inspectionOtp_to_inspectionForm"
+            app:destination="@id/inspectionFormFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_inspectionOtp_to_uploadImages"
+            app:destination="@id/uploadImagesFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_inspectionOtp_to_renovationQuestionnaire"
+            app:destination="@id/renovationQuestionnaireFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_inspectionOtp_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom"
+            app:popUpTo="@id/myJobsFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionFormFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.InspectionFormFragment"
+        android:label="InspectionFormFragment"
+        tools:layout="@layout/fragment_inspection_form">
+        <action
+            android:id="@+id/action_inspectionForm_to_uploadImages"
+            app:destination="@id/uploadImagesFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_inspectionForm_to_inspectionBhk"
+            app:destination="@id/inspectionBhkFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/uploadImagesFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.UploadImagesFragment"
+        android:label="UploadImagesFragment"
+        tools:layout="@layout/fragment_upload_images">
+        <action
+            android:id="@+id/action_uploadImages_to_inspectionBhk"
+            app:destination="@id/inspectionBhkFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_uploadImages_to_inspectionForm"
+            app:destination="@id/inspectionFormFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionBhkFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.InspectionBhkFragment"
+        android:label="InspectionBhkFragment"
+        tools:layout="@layout/fragment_inspection_bhk">
+        <action
+            android:id="@+id/action_inspectionBhk_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/inspectionMeasurementFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.InspectionMeasurementFragment"
+        android:label="InspectionMeasurementFragment"
+        tools:layout="@layout/fragment_inspection_measurement">
+        <argument
+            android:name="bhkType"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_measurement_to_roomDetails"
+            app:destination="@id/roomDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_measurement_to_fullQuotation"
+            app:destination="@id/fullQuotationFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_measurement_to_paintingAddons"
+            app:destination="@id/paintingAddonsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/paintingAddonsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.PaintingAddonsFragment"
+        android:label="PaintingAddonsFragment"
+        tools:layout="@layout/fragment_painting_addons" />
+
+    <fragment
+        android:id="@+id/inspectionImagesFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.InspectionImagesFragment"
+        android:label="InspectionImagesFragment"
+        tools:layout="@layout/fragment_inspection_images">
+        <argument
+            android:name="enquiryId"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fullQuotationFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.FullQuotationFragment"
+        android:label="FullQuotationFragment"
+        tools:layout="@layout/fragment_full_quotation">
+        <argument
+            android:name="enquiryId"
+            app:argType="string" />
+        <argument
+            android:name="customerName"
+            android:defaultValue="Customer"
+            app:argType="string" />
+        <argument
+            android:name="customerPhone"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="isQuickQuotation"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="autoGeneratePdf"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_fullQuotation_to_inspectionImages"
+            app:destination="@id/inspectionImagesFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_quotationPhotos"
+            app:destination="@id/quotationPhotosFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quotationPhotosFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.QuotationPhotosFragment"
+        android:label="QuotationPhotosFragment"
+        tools:layout="@layout/fragment_quotation_photos">
+        <action
+            android:id="@+id/action_quotationPhotos_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/myJobsFragment"
+            app:popUpToInclusive="false" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pdfViewerFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.PdfViewerFragment"
+        android:label="PdfViewerFragment"
+        tools:layout="@layout/fragment_pdf_viewer">
+        <argument
+            android:name="pdfPath"
+            app:argType="string" />
+        <argument
+            android:name="enquiryId"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="customerPhone"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="isQuickQuotation"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/roomDetailsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.RoomDetailsFragment"
+        android:label="RoomDetailsFragment"
+        tools:layout="@layout/fragment_room_details">
+        <argument
+            android:name="roomName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/bankTransferFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.BankTransferFragment"
+        android:label="BankTransferFragment"
+        tools:layout="@layout/fragment_bank_transfer">
+        <action
+            android:id="@+id/action_bankTransfer_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_bankTransfer_to_myLeads"
+            app:destination="@id/myLeadsFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_notification_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_profile_to_enquiryHistory"
+            app:destination="@id/enquiryHistoryFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myLeadsFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.MyLeadsFragment"
+        android:label="MyLeadsFragment"
+        tools:layout="@layout/fragment_my_leads">
+        <action
+            android:id="@+id/action_myLeads_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_myLeads_to_bankTransfer"
+            app:destination="@id/bankTransferFragment"
+            app:enterAnim="@anim/fade_in_zoom"
+            app:exitAnim="@anim/fade_out_zoom"
+            app:popEnterAnim="@anim/fade_in_zoom"
+            app:popExitAnim="@anim/fade_out_zoom" />
+        <action
+            android:id="@+id/action_myLeads_to_jobDetails"
+            app:destination="@id/partnerJobDetailsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myLeads_to_inspectionOtp"
+            app:destination="@id/inspectionOtpFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_myJobDetails_to_inspectionMeasurement"
+            app:destination="@id/inspectionMeasurementFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fullQuotation_to_pdfViewer"
+            app:destination="@id/pdfViewerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/fullQuotationFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_welcome_to_myJobs"
+            app:destination="@id/myJobsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/renovationQuestionnaireFragment"
+        android:name="com.paintplanner.app.presentation.dashboard.RenovationQuestionnaireFragment"
+        android:label="RenovationQuestionnaireFragment"
+        tools:layout="@layout/fragment_renovation_questionnaire" />
+
+</navigation>

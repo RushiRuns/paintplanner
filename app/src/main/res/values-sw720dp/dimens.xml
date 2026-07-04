@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimension overrides for large tablets (sw >= 720dp) -->
+<resources>
+    <!-- Large tablet generous margins -->
+    <dimen name="screen_padding">48dp</dimen>
+    <dimen name="screen_padding_large">64dp</dimen>
+    <dimen name="content_spacing">32dp</dimen>
+    <dimen name="content_spacing_large">48dp</dimen>
+    <dimen name="content_spacing_xl">64dp</dimen>
+
+    <!-- Card -->
+    <dimen name="auth_card_margin">80dp</dimen>
+    <dimen name="item_card_margin_h">32dp</dimen>
+    <dimen name="item_card_margin_v">12dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">68dp</dimen>
+    <dimen name="button_text_size">19sp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_h1">40sp</dimen>
+    <dimen name="text_size_h2">32sp</dimen>
+    <dimen name="text_size_h3">26sp</dimen>
+    <dimen name="text_size_body">18sp</dimen>
+    <dimen name="text_size_body_small">16sp</dimen>
+    <dimen name="text_size_caption">14sp</dimen>
+
+    <!-- Header -->
+    <dimen name="header_height">80dp</dimen>
+    <dimen name="header_padding_h">48dp</dimen>
+    <dimen name="header_text_size">26sp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_size_large">160dp</dimen>
+
+    <!-- Logo -->
+    <dimen name="logo_width">392dp</dimen>
+    <dimen name="logo_height">245dp</dimen>
+
+    <!-- Dashboard card -->
+    <dimen name="dashboard_category_card_height">160dp</dimen>
+    <dimen name="card_inner_padding">28dp</dimen>
+    <dimen name="card_inner_padding_large">40dp</dimen>
+</resources>

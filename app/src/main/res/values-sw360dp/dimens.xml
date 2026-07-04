@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimension overrides for small phones (sw < 360dp) -->
+<resources>
+    <!-- Tighter margins for compact screens -->
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="screen_padding_large">16dp</dimen>
+    <dimen name="content_spacing">12dp</dimen>
+    <dimen name="content_spacing_large">16dp</dimen>
+    <dimen name="content_spacing_xl">24dp</dimen>
+
+    <!-- Card -->
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_corner_radius_large">18dp</dimen>
+    <dimen name="item_card_margin_h">12dp</dimen>
+    <dimen name="item_card_margin_v">6dp</dimen>
+    <dimen name="auth_card_margin">14dp</dimen>
+
+    <!-- Search -->
+    <dimen name="search_bar_height">40dp</dimen>
+    <dimen name="search_bar_padding_h">12dp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_text_size">14sp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_h1">24sp</dimen>
+    <dimen name="text_size_h2">19sp</dimen>
+    <dimen name="text_size_h3">16sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_body_small">12sp</dimen>
+    <dimen name="text_size_caption">10sp</dimen>
+    <dimen name="text_size_label">9sp</dimen>
+
+    <!-- Header -->
+    <dimen name="header_height">52dp</dimen>
+    <dimen name="header_padding_h">12dp</dimen>
+    <dimen name="header_text_size">16sp</dimen>
+    <dimen name="header_icon_size">32dp</dimen>
+
+    <!-- Bottom Navigation -->
+    <dimen name="bottom_nav_height">60dp</dimen>
+    <dimen name="bottom_nav_inner_height">44dp</dimen>
+    <dimen name="bottom_nav_padding_h">8dp</dimen>
+    <dimen name="bottom_nav_text_size">11sp</dimen>
+
+    <!-- Filter Chips -->
+    <dimen name="filter_chip_height">32dp</dimen>
+    <dimen name="filter_chip_min_width">64dp</dimen>
+    <dimen name="filter_chip_text_size">9sp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_size_large">88dp</dimen>
+    <dimen name="avatar_size_normal">36dp</dimen>
+    <dimen name="avatar_size_small">28dp</dimen>
+
+    <!-- Logo -->
+    <dimen name="logo_width">196dp</dimen>
+    <dimen name="logo_height">123dp</dimen>
+
+    <!-- Dashboard card -->
+    <dimen name="dashboard_category_card_height">96dp</dimen>
+    <dimen name="card_inner_padding">12dp</dimen>
+    <dimen name="card_inner_padding_large">16dp</dimen>
+</resources>

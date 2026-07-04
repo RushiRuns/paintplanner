@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================ -->
+    <!-- Screen Margins and Padding                                   -->
+    <!-- ============================================================ -->
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="screen_padding_large">24dp</dimen>
+    <dimen name="content_spacing">16dp</dimen>
+    <dimen name="content_spacing_large">24dp</dimen>
+    <dimen name="content_spacing_xl">32dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Card Views                                                   -->
+    <!-- ============================================================ -->
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_corner_radius_large">24dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_elevation_large">8dp</dimen>
+    <!-- Horizontal/vertical card margins for list items -->
+    <dimen name="item_card_margin_h">16dp</dimen>
+    <dimen name="item_card_margin_v">8dp</dimen>
+    <!-- Card margin for auth screens (login/register) -->
+    <dimen name="auth_card_margin">20dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Search Bar                                                   -->
+    <!-- ============================================================ -->
+    <dimen name="search_bar_height">44dp</dimen>
+    <dimen name="search_bar_corner_radius">22dp</dimen>
+    <dimen name="search_bar_padding_h">16dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Buttons                                                      -->
+    <!-- ============================================================ -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_corner_radius">14dp</dimen>
+    <dimen name="button_text_size">15sp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Text Sizes                                                   -->
+    <!-- ============================================================ -->
+    <dimen name="text_size_h1">28sp</dimen>
+    <dimen name="text_size_h2">22sp</dimen>
+    <dimen name="text_size_h3">18sp</dimen>
+    <dimen name="text_size_body">15sp</dimen>
+    <dimen name="text_size_body_small">13sp</dimen>
+    <dimen name="text_size_caption">11sp</dimen>
+    <dimen name="text_size_label">10sp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Icons                                                        -->
+    <!-- ============================================================ -->
+    <dimen name="icon_size_standard">24dp</dimen>
+    <dimen name="icon_size_large">32dp</dimen>
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_nav">20dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Header / App Bar                                             -->
+    <!-- ============================================================ -->
+    <dimen name="header_height">56dp</dimen>
+    <dimen name="header_padding_h">16dp</dimen>
+    <dimen name="header_text_size">18sp</dimen>
+    <dimen name="header_icon_size">36dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Bottom Navigation                                            -->
+    <!-- ============================================================ -->
+    <dimen name="bottom_nav_height">68dp</dimen>
+    <dimen name="bottom_nav_inner_height">48dp</dimen>
+    <dimen name="bottom_nav_padding_h">12dp</dimen>
+    <dimen name="bottom_nav_text_size">12sp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Filter Chips (tabs row)                                      -->
+    <!-- ============================================================ -->
+    <dimen name="filter_chip_height">36dp</dimen>
+    <dimen name="filter_chip_min_width">72dp</dimen>
+    <dimen name="filter_chip_corner_radius">18dp</dimen>
+    <dimen name="filter_chip_spacing">8dp</dimen>
+    <dimen name="filter_chip_text_size">10sp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Avatar / Profile Image                                       -->
+    <!-- ============================================================ -->
+    <dimen name="avatar_size_large">100dp</dimen>
+    <dimen name="avatar_size_normal">40dp</dimen>
+    <dimen name="avatar_size_small">32dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Logo (Dashboard)                                             -->
+    <!-- ============================================================ -->
+    <dimen name="logo_width">224dp</dimen>
+    <dimen name="logo_height">140dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Status Badge                                                 -->
+    <!-- ============================================================ -->
+    <dimen name="status_badge_text_size">10sp</dimen>
+    <dimen name="status_badge_padding_h">10dp</dimen>
+    <dimen name="status_badge_padding_v">4dp</dimen>
+
+    <!-- ============================================================ -->
+    <!-- Specific Components                                          -->
+    <!-- ============================================================ -->
+    <dimen name="dashboard_category_card_height">110dp</dimen>
+    <dimen name="inspection_form_field_spacing">12dp</dimen>
+    <dimen name="card_inner_padding">16dp</dimen>
+    <dimen name="card_inner_padding_large">20dp</dimen>
+</resources>
