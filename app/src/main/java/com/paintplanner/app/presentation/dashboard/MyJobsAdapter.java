@@ -129,7 +129,8 @@ public class MyJobsAdapter extends RecyclerView.Adapter<MyJobsAdapter.ViewHolder
         });
 
         holder.binding.tvJobStatus.setText(displayStatus);
-        holder.binding.tvJobStatus.setBackgroundTintList(android.content.res.ColorStateList.valueOf(badgeColor));
+        holder.binding.tvJobStatus.setTextColor(badgeColor);
+        holder.binding.tvJobStatus.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
         
         // Work Type Badge
         if (item.workType != null && !item.workType.isEmpty()) {
