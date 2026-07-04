@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.ImageView;
 import static com.paintplanner.app.utils.ToastUtils.show;
 
 import androidx.annotation.NonNull;
@@ -207,10 +208,10 @@ public class MyLeadsFragment extends BaseFragment<FragmentMyLeadsBinding> {
         if (adapter == null) return;
 
         // Visual update for filters
-        binding.filterQueue.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("QUEUE") ? "#E0E7FF" : "#F1F5F9"));
-        binding.filterInProcess.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("PROCESS") ? "#FEF3C7" : "#F1F5F9"));
-        binding.filterCompleted.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("COMPLETED") ? "#DCFCE7" : "#F1F5F9"));
-        binding.filterCancelled.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("CANCELLED") ? "#FEE2E2" : "#F1F5F9"));
+        binding.filterQueue.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("QUEUE") ? "#E0E7FF" : "#FFFFFF"));
+        binding.filterInProcess.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("PROCESS") ? "#FEF3C7" : "#FFFFFF"));
+        binding.filterCompleted.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("COMPLETED") ? "#DCFCE7" : "#FFFFFF"));
+        binding.filterCancelled.setCardBackgroundColor(android.graphics.Color.parseColor(type.equals("CANCELLED") ? "#FEE2E2" : "#FFFFFF"));
 
         if (type.equals("CANCELLED")) {
             fetchCancelledLeadsFromServer();
@@ -431,15 +432,20 @@ public class MyLeadsFragment extends BaseFragment<FragmentMyLeadsBinding> {
     }
 
     private void updateBottomNav(int selectedId) {
-        updateNavItem(binding.navBank, binding.textBank, selectedId == R.id.nav_bank);
-        updateNavItem(binding.navJobs, binding.textJobs, selectedId == R.id.nav_jobs);
-        updateNavItem(binding.navLeads, binding.textLeads, selectedId == R.id.nav_leads);
+        updateNavItem(binding.navBank, binding.textBank, binding.iconBank, selectedId == R.id.nav_bank);
+        updateNavItem(binding.navJobs, binding.textJobs, binding.iconJobs, selectedId == R.id.nav_jobs);
+        updateNavItem(binding.navLeads, binding.textLeads, binding.iconLeads, selectedId == R.id.nav_leads);
     }
 
-    private void updateNavItem(LinearLayout layout, TextView text, boolean isSelected) {
+    private void updateNavItem(LinearLayout layout, TextView text, ImageView icon, boolean isSelected) {
         if (getContext() == null) return;
-        layout.setBackgroundResource(isSelected ? R.drawable.bg_toggle_selected : 0);
-        text.setTextColor(isSelected ? android.graphics.Color.WHITE : ContextCompat.getColor(getContext(), R.color.learn_text_grey));
+        layout.setBackgroundResource(0);
+        int activeColor = android.graphics.Color.parseColor("#15A6DF");
+        int inactiveColor = android.graphics.Color.parseColor("#64748B");
+        text.setTextColor(isSelected ? activeColor : inactiveColor);
+        if (icon != null) {
+            icon.setImageTintList(android.content.res.ColorStateList.valueOf(isSelected ? activeColor : inactiveColor));
+        }
     }
 
     public static String classifyService(String services) {

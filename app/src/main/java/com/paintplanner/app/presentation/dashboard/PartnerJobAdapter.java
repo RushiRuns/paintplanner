@@ -111,7 +111,8 @@ public class PartnerJobAdapter extends RecyclerView.Adapter<PartnerJobAdapter.Vi
         }
         
         holder.binding.tvJobStatus.setText(displayStatus);
-        holder.binding.tvJobStatus.setBackgroundTintList(android.content.res.ColorStateList.valueOf(badgeColor));
+        holder.binding.tvJobStatus.setTextColor(badgeColor);
+        holder.binding.tvJobStatus.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
         
         if (item.workType != null && !item.workType.isEmpty()) {
             holder.binding.tvJobWorkType.setText(item.workType);

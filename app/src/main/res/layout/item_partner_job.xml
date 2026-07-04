@@ -2,11 +2,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/item_card_margin_h"
-    android:layout_marginVertical="@dimen/item_card_margin_v"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
     app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="@dimen/card_corner_radius"
-    app:cardElevation="@dimen/card_elevation"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
     app:strokeWidth="1dp"
     app:strokeColor="#E2E8F0"
     android:clickable="true"
@@ -18,11 +18,11 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header with Black/Dark Blue Background -->
+        <!-- Header with solid brand blue background (matching design screenshot) -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#0F172A"
+            android:background="@color/primary"
             android:paddingHorizontal="20dp"
             android:paddingVertical="12dp">
 
@@ -35,11 +35,12 @@
                 android:layout_toStartOf="@id/tv_job_status"
                 android:text="3 BHK Enquiry"
                 android:textColor="@color/white"
-                android:textSize="@dimen/text_size_h3"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
+            <!-- White background badge with colored text inside (styled programmatically in adapter) -->
             <TextView
                 android:id="@+id/tv_job_status"
                 android:layout_width="wrap_content"
@@ -47,12 +48,12 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_status_badge"
-                android:backgroundTint="#2196F3"
-                android:paddingHorizontal="@dimen/status_badge_padding_h"
-                android:paddingVertical="@dimen/status_badge_padding_v"
+                android:backgroundTint="@color/white"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp"
                 android:text="New"
-                android:textColor="@color/white"
-                android:textSize="@dimen/status_badge_text_size"
+                android:textColor="@color/primary"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </RelativeLayout>
 
@@ -60,24 +61,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/card_inner_padding_large">
+            android:padding="16dp">
 
-            <!-- Work Type Badge -->
+            <!-- Work Type Badge (Blue outline style matching design screenshot) -->
             <TextView
                 android:id="@+id/tv_job_work_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_status_badge"
-                android:backgroundTint="#E0F2FE"
-                android:paddingHorizontal="@dimen/status_badge_padding_h"
-                android:paddingVertical="@dimen/status_badge_padding_v"
+                android:background="@drawable/bg_badge_outline_blue"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
                 android:text="3 BHK Inspection"
-                android:textColor="#0369A1"
-                android:textSize="@dimen/status_badge_text_size"
+                android:textColor="@color/primary"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp"/>
 
-            <!-- Info Grid -->
+            <!-- Info Grid (Scheduled For & Enquiry Type) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -94,16 +94,16 @@
                         android:layout_height="wrap_content"
                         android:text="Scheduled For"
                         android:textColor="@color/text_muted"
-                        android:textSize="@dimen/text_size_caption" />
+                        android:textSize="12sp" />
                     <TextView
                         android:id="@+id/tv_job_datetime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="09/06/2026 04:30 PM"
                         android:textColor="@color/text_main"
-                        android:textSize="@dimen/text_size_body_small"
+                        android:textSize="14sp"
                         android:textStyle="bold"
-                        android:layout_marginTop="2dp"/>
+                        android:layout_marginTop="3dp"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -116,21 +116,22 @@
                         android:layout_height="wrap_content"
                         android:text="Enquiry Type"
                         android:textColor="@color/text_muted"
-                        android:textSize="@dimen/text_size_caption" />
+                        android:textSize="12sp" />
                     <TextView
                         android:id="@+id/tv_job_service"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="3 BHK Enquiry"
                         android:textColor="@color/text_main"
-                        android:textSize="@dimen/text_size_body_small"
+                        android:textSize="14sp"
                         android:textStyle="bold"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:maxLines="1"
                         android:ellipsize="end"/>
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Thin divider line -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -141,13 +142,13 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
                 <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
                     android:src="@drawable/ic_location"
-                    app:tint="#2196F3"
-                    android:layout_marginTop="2dp"/>
+                    app:tint="@color/primary" />
                 <TextView
                     android:id="@+id/tv_job_address"
                     android:layout_width="match_parent"
@@ -155,54 +156,64 @@
                     android:layout_marginStart="8dp"
                     android:text="433 kasba peth, 589, Budhwar Peth, Pune"
                     android:textColor="@color/text_main"
-                    android:textSize="@dimen/text_size_body_small"
+                    android:textSize="13sp"
                     android:maxLines="2"
                     android:ellipsize="end"/>
             </LinearLayout>
 
-            <!-- Buttons Section -->
+            <!-- Action Buttons Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="16dp"
-                android:gravity="end">
+                android:gravity="end"
+                android:paddingBottom="4dp">
 
+                <!-- Favorite Button (Hidden on Leads screen but styled for completeness) -->
                 <ImageView
                     android:id="@+id/btn_favourite"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="8dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="10dp"
                     android:src="@drawable/ic_heart"
-                    android:background="@drawable/bg_toggle_container"
-                    android:backgroundTint="#F8FAFC"
+                    android:background="@drawable/bg_circle_outline"
                     android:layout_marginEnd="12dp"
-                    app:tint="@color/text_muted"/>
+                    app:tint="@color/text_muted"
+                    android:visibility="gone"/>
 
+                <!-- Location Button: Blue outline with icon matching design screenshot -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_location"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:text="Location"
-                    android:textSize="12sp"
-                    android:textColor="#2196F3"
+                    android:textSize="13sp"
+                    android:textColor="@color/primary"
                     app:icon="@drawable/ic_location"
-                    app:iconSize="14dp"
-                    app:iconTint="#2196F3"
-                    android:layout_marginEnd="8dp"
-                    app:cornerRadius="10dp"
-                    android:paddingHorizontal="12dp"/>
+                    app:iconSize="16dp"
+                    app:iconTint="@color/primary"
+                    android:layout_marginEnd="10dp"
+                    app:strokeColor="@color/primary"
+                    app:strokeWidth="1dp"
+                    app:cornerRadius="12dp"
+                    android:paddingHorizontal="16dp"/>
 
+                <!-- Details Button: Solid blue background with chevron right icon matching design screenshot -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_details"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:text="Details"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textColor="@color/white"
-                    app:backgroundTint="#2196F3"
-                    app:cornerRadius="10dp"
+                    app:backgroundTint="@color/primary"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_chevron_right"
+                    app:iconSize="14dp"
+                    app:iconTint="@color/white"
+                    app:iconGravity="textEnd"
                     android:paddingHorizontal="16dp"/>
             </LinearLayout>
         </LinearLayout>
